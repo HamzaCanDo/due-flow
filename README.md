@@ -57,17 +57,17 @@ https://github.com/HamzaCanDo/due-flow.git
 ```
 
 5. Choose the `main` branch and create the repository.
-6. Open **Manage**, then click **Deploy HEAD Commit** after editing `.cpanel.yml`.
+6. Open **Manage**, then click **Deploy HEAD Commit** after editing `.cpanel.yml`. The included manifest deploys the application contents directly to `/home/kitbinto/public_html/`.
 
 ### 4. Set the deployment path
 
-Before deploying, edit `.cpanel.yml` in the repository and replace:
+The included `.cpanel.yml` already targets:
 
 ```text
-/home/CPANEL_USERNAME/public_html/
+/home/kitbinto/public_html/
 ```
 
-with your real cPanel home path.
+It copies the application files and the contents of `assets/` directly into `public_html`; it does not copy the repository folder itself, `config.php`, or `cpanel_database.sql`. Keep `config.php` on the server and configure it manually.
 
 For a separate subfolder, use a path such as:
 
@@ -115,6 +115,11 @@ Replace the database name, username, and password with the values from **MySQL D
 `config.php` is ignored by Git and is not included in deployments, so future Git deployments will not overwrite your database credentials.
 
 ### 6. Create the tables and first admin account
+
+You can create the tables in either of these ways:
+
+- Recommended: visit `https://your-domain.example/install.php` after configuring `config.php`; the installer creates the tables and first admin account.
+- Alternatively: open **phpMyAdmin**, select the cPanel database, import `cpanel_database.sql`, then visit `install.php` only to create the first admin account.
 
 1. Visit your site at `https://your-domain.example/install.php`.
 2. Enter the admin email and a password of at least 12 characters.
