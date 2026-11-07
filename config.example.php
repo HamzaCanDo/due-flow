@@ -10,7 +10,7 @@ return [
     'app' => [
         'name' => 'Due Flow',
         'timezone' => 'Asia/Dhaka',
-        'base_path' => '', // e.g. '/due-flow' when installed in a subdirectory
+        'base_path' => '/dueflow',
         'secure_cookies' => true,
     ],
     'sheets' => [
