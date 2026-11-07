@@ -57,28 +57,22 @@ https://github.com/HamzaCanDo/due-flow.git
 ```
 
 5. Choose the `main` branch and create the repository.
-6. Open **Manage**, then click **Deploy HEAD Commit** after editing `.cpanel.yml`. The included manifest deploys the application contents directly to `/home/kitbinto/public_html/`.
+6. Open **Manage**, then click **Deploy HEAD Commit** after editing `.cpanel.yml`. The included manifest deploys the application contents directly to `/home/kitbinto/public_html/dueflow/`.
 
 ### 4. Set the deployment path
 
 The included `.cpanel.yml` already targets:
 
 ```text
-/home/kitbinto/public_html/
+/home/kitbinto/public_html/dueflow/
 ```
 
-It copies the application files and the contents of `assets/` directly into `public_html`; it does not copy the repository folder itself, `config.php`, or `cpanel_database.sql`. Keep `config.php` on the server and configure it manually.
-
-For a separate subfolder, use a path such as:
-
-```text
-/home/CPANEL_USERNAME/public_html/due-flow/
-```
+It copies the application files and the contents of `assets/` directly into the `dueflow` folder; it does not copy the repository folder itself, `config.php`, or `cpanel_database.sql`. Keep `config.php` on the server and configure it manually.
 
 Then also set this in `config.php`:
 
 ```php
-'base_path' => '/due-flow',
+'base_path' => '/dueflow',
 ```
 
 Deploy again from **Git Version Control**. The manifest copies only the application files and intentionally does not copy `config.php`.
@@ -147,7 +141,7 @@ The Google Sheets sync is optional. If you configure it, add a cPanel **Cron Job
 Use the command below, replacing the username and application path:
 
 ```bash
-/usr/local/bin/php /home/CPANEL_USERNAME/public_html/cron.php
+/usr/local/bin/php /home/kitbinto/public_html/dueflow/cron.php
 ```
 
 If your host uses a different PHP CLI path, check with cPanel Terminal:
